@@ -1,0 +1,45 @@
+@model RentCar.Web.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login ke RentCar";
+}
+
+<div class="form-container">
+    <h2 class="form-title">Login ke RentCar</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="Email">Username (Email):</label>
+            <input asp-for="Email" type="email" placeholder="Masukkan username Anda" />
+            <span asp-validation-for="Email" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password">Password:</label>
+            <input asp-for="Password" type="password" placeholder="Masukkan password Anda" />
+            <span asp-validation-for="Password" class="field-validation-error"></span>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ReturnUrl))
+        {
+            <input type="hidden" asp-for="ReturnUrl" />
+        }
+
+        <button type="submit" class="btn-submit">Login</button>
+    </form>
+
+    <div class="form-link">
+        <p>Belum punya akun? <a asp-action="Register">Registrasi disini</a></p>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

@@ -1,0 +1,72 @@
+@model List<RentCar.Web.ViewModels.RentalHistoryViewModel>
+@{
+    ViewData["Title"] = "Riwayat Penyewaan Mobil";
+}
+
+<div class="history-container">
+    <h1 class="history-title">Mobil yang Pernah Disewa</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <table id="rentalHistoryTable" class="display" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Tanggal Sewa</th>
+                    <th>Mobil</th>
+                    <th>Harga Sewa per Hari</th>
+                    <th>Total Hari</th>
+                    <th>Total Harga</th>
+                    <th>Status Pembayaran</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rental in Model)
+                {
+                    <tr>
+                        <td>@rental.RentalDate.ToString("dd MMMM yyyy") - @rental.ReturnDate.ToString("dd MMMM yyyy")</td>
+                        <td>@rental.CarName</td>
+                        <td>Rp. @rental.PricePerDay.ToString("N0")</td>
+                        <td>@rental.TotalDays</td>
+                        <td>Rp. @rental.TotalPrice.ToString("N0")</td>
+                        <td>
+                            @if (rental.PaymentStatus)
+                            {
+                                <span style="color: green; font-weight: bold;">Sudah Dibayar</span>
+                            }
+                            else
+                            {
+                                <span style="color: red; font-weight: bold;">Belum Dibayar</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-error">
+            Anda belum pernah menyewa mobil.
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#rentalHistoryTable').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.7/i18n/id.json"
+                },
+                "order": [[0, "desc"]], // Sort by date descending
+                "pageLength": 10
+            });
+        });
+    </script>
+}
+

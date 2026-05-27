@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Welcome Section -->
+<div class="welcome-section">
+    <h1 class="welcome-title">Selamat Datang di Rental Mobil Kami</h1>
+</div>
+
+<!-- Search Panel -->
+<div class="search-container">
+    <form id="searchForm" class="search-form" novalidate>
+        <div class="form-group">
+            <label for="pickupDate">Pickup Date:</label>
+            <input type="date" id="pickupDate" name="pickupDate" class="form-control" required />
+            <span class="field-validation-error" id="pickupDateError"></span>
+        </div>
+        <div class="form-group">
+            <label for="returnDate">Return Date:</label>
+            <input type="date" id="returnDate" name="returnDate" class="form-control" required />
+            <span class="field-validation-error" id="returnDateError"></span>
+        </div>
+        <div class="form-group">
+            <label for="yearFilter">Filter Tahun Pembuatan:</label>
+            <select id="yearFilter" name="year" class="form-control">
+                <option value="">Semua Tahun</option>
+                <!-- Years will be populated dynamically or left as placeholder -->
+            </select>
+        </div>
+        <button type="submit" class="btn-search" id="searchBtn">Cari</button>
+    </form>
+    <div id="searchError" class="alert alert-error" style="display: none; margin-top: 1rem;"></div>
+</div>
+
+<!-- Car Results Container -->
+<div id="car-results" class="car-results-container">
+    <!-- Car cards will be dynamically inserted here via JavaScript -->
+</div>
+
+@section Scripts {
+    <script src="~/js/homepage.js" asp-append-version="true"></script>
+}

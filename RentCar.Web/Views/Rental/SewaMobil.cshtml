@@ -1,0 +1,127 @@
+@{
+    ViewData["Title"] = "Sewa Mobil";
+    var car = ViewBag.Car as RentCar.Web.ViewModels.CarViewModel;
+    var pickupDate = (DateTime)ViewBag.PickupDate;
+    var returnDate = (DateTime)ViewBag.ReturnDate;
+    var totalPrice = (decimal)ViewBag.TotalPrice;
+    var days = (returnDate - pickupDate).Days + 1;
+}
+
+@if (car == null)
+{
+    <div class="alert alert-error">Mobil tidak ditemukan.</div>
+    return;
+}
+
+<div class="car-detail-container">
+    <div class="car-detail-header">
+        <h1 class="car-detail-title">Sewa Mobil</h1>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-error">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="car-image-container">
+        @if (car.ImageUrls != null && car.ImageUrls.Any())
+        {
+            @for (int i = 0; i < car.ImageUrls.Count; i++)
+            {
+                <img src="@car.ImageUrls[i]" alt="@car.Name" class="car-main-image car-image-item" style="display: @(i == 0 ? "block" : "none"); max-width: 100%; height: auto;" />
+            }
+            @if (car.ImageUrls.Count > 1)
+            {
+                <button class="carousel-btn prev">Prev</button>
+                <button class="carousel-btn next">Next</button>
+            }
+        }
+        else
+        {
+            <img src="https://via.placeholder.com/800x400?text=No+Image" alt="@car.Name" class="car-main-image" />
+        }
+    </div>
+
+    <div class="car-info-table">
+        <div class="info-row">
+            <div class="info-label">Tipe Mobil:</div>
+            <div class="info-value">@car.Model</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Nama Mobil:</div>
+            <div class="info-value">@car.Name @car.Year</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Transmisi:</div>
+            <div class="info-value">@car.Transmission</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Jumlah Penumpang:</div>
+            <div class="info-value">@car.NumberOfSeats Penumpang</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Nama Penyewa:</div>
+            <div class="info-value">@ViewBag.CustomerName (@ViewBag.CustomerEmail)</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Tanggal Sewa:</div>
+            <div class="info-value">@pickupDate.ToString("dd MMMM yyyy") sampai @returnDate.ToString("dd MMMM yyyy")</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Harga Sewa:</div>
+            <div class="info-value">Rp. @car.PricePerDay.ToString("N0") / hari</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Total Harga Sewa:</div>
+            <div class="info-value"><strong>Rp. @totalPrice.ToString("N0")</strong> (@days hari)</div>
+        </div>
+    </div>
+
+    <form asp-action="SewaMobil" method="post">
+        <input type="hidden" name="carId" value="@car.CarId" />
+        <input type="hidden" name="pickupDate" value="@pickupDate.ToString("yyyy-MM-dd")" />
+        <input type="hidden" name="returnDate" value="@returnDate.ToString("yyyy-MM-dd")" />
+        <button type="submit" class="btn-rent-large">Sewa</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Initialize carousel
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.car-image-item');
+            const prevBtn = document.querySelector('.carousel-btn.prev');
+            const nextBtn = document.querySelector('.carousel-btn.next');
+            let currentIndex = 0;
+
+            if (images.length <= 1) {
+                if (prevBtn) prevBtn.style.display = 'none';
+                if (nextBtn) nextBtn.style.display = 'none';
+                return;
+            }
+
+            function showImage(index) {
+                images.forEach((img, i) => {
+                    img.style.display = i === index ? 'block' : 'none';
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function() {
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                    showImage(currentIndex);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function() {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    showImage(currentIndex);
+                });
+            }
+
+            showImage(0);
+        });
+    </script>
+}
+
